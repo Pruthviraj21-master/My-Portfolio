@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Enter · Pruthviraj Chavan</title>
+    <meta
+      name="description"
+      content="Open the vault to enter the portfolio of Pruthviraj Chavan."
+    />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="intro.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB1Q0EW7T5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JB1Q0EW7T5');
+</script>
+  </head>
+  <body class="vault-page">
+    <div class="vault-glow" aria-hidden="true"></div>
+
+    <header class="vault-top">
+      <div class="brand" aria-hidden="true">
+        <div class="monogram">P<span>C</span></div>
+        <span class="vault-brand-name">Pruthviraj Chavan</span>
+      </div>
+      <button type="button" class="vault-skip" id="skip">Skip intro</button>
+    </header>
+
+    <main class="vault-center">
+      <p class="vault-eyebrow font-mono">PRIVATE ARCHIVE · SEALED</p>
+      <h1 class="vault-title">Pruthviraj Chavan</h1>
+      <div class="vault-stage">
+        <div class="vault-stage-glow" aria-hidden="true"></div>
+        <div id="vault" class="vault-figure"></div>
+      </div>
+      <p class="vault-hint" id="hint">Circle the dial to the violet mark</p>
+      <p class="vault-readout font-mono" id="readout" data-state="locked" aria-live="polite">
+        LOCKED
+      </p>
+    </main>
+
+    <footer class="vault-foot font-mono">
+      STUDENT FOUNDER · FULL STACK · PUNE, INDIA
+    </footer>
+
+    <noscript>
+      <div class="vault-noscript">
+        <p>JavaScript is required to open the vault.</p>
+        <a href="index.html">Enter the portfolio</a>
+      </div>
+    </noscript>
+
+    <script>
+      setTimeout(function () {
+        if (window.__vaultReady) return;
+        var h = document.getElementById('hint');
+        if (h) h.textContent = 'The vault is taking a moment. Use Skip intro to enter.';
+        var s = document.getElementById('skip');
+        if (s) s.focus();
+      }, 4000);
+    </script>
+    <script type="module" src="intro.js"></script>
+  </body>
+</html>

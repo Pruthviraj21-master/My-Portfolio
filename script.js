@@ -14,6 +14,7 @@ if (menuToggle && navLinks) {
     a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
       if (menuIcon) menuIcon.innerHTML = '<use href="#i-menu"/>';
     })
   );

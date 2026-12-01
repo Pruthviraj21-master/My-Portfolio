@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resource Shop &middot; Pruthviraj Chavan</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .kit {background:var(--hero-wash); padding:124px 0 60px; min-height:100vh}
+      .kit .container-main {max-width:1160px}
+      .offer-pocket {position:relative; overflow:hidden; isolation:isolate; margin-top:20px; padding:12px; border:1px solid var(--border); border-radius:6px; background:var(--background)}
+      .offer-pocket .portfolio-button {margin:0; min-height:46px}
+      .offer-pocket:focus-within {outline:2px solid var(--primary); outline-offset:2px}
+      .offer-seal {position:absolute; inset:0; z-index:1; display:flex; align-items:center; gap:12px; padding:0 16px; text-align:left; touch-action:pan-y; user-select:none; cursor:grab; background:linear-gradient(105deg,var(--primary) -70%,var(--accent) 48%,var(--secondary)); transform:translateX(var(--pull,0%)); transition:transform .45s cubic-bezier(.2,.8,.2,1); box-shadow:-6px 0 16px #0006}
+      .offer-seal::before {content:'›'; display:grid; place-items:center; align-self:stretch; padding-right:16px; border-right:2px dashed var(--primary); color:var(--foreground); font:28px var(--font-mono)}
+      .offer-seal strong,.offer-seal small {display:block}
+      .offer-seal strong {font:500 13px var(--font-mono); letter-spacing:.08em}
+      .offer-seal small {color:var(--muted-foreground); margin-top:4px}
+      .offer-seal.dragging {transition:none;cursor:grabbing}
+      .kit h1 {font:800 clamp(36px,6vw,70px)/1.08 var(--font-display)}
+      .kit aside,.kit details {padding:18px 22px; margin:12px 0}
+      .kit summary {cursor:pointer; font-weight:600; line-height:1.6}
+      .kit summary span {margin-right:12px; font-family:var(--font-mono)}
+      .kit details p {margin-top:14px}
+      .kit section {margin-top:44px}
+      .kit h2 {font:700 var(--h2)/1.2 var(--font-display);margin-bottom:12px}
+      .kit aside a {text-decoration:underline}
+      .kit aside {margin-top:32px}
+      .kit .projects-grid {margin-top:20px}
+      .kit .project-body h3 {font:700 var(--h3)/1.35 var(--font-display)}
+      @media (max-width:379px) {
+        .kit h1 {font-size:clamp(27px,9vw,34px)}
+        .nav-inner > .portfolio-button {padding-inline:12px}
+      }
+    </style>
+  </head><body><header class="site-nav scrolled"><div class="container-main nav-inner"><a class="brand" href="index.html"><span class="monogram">P<span>C</span></span>pruthviraj.</a><a class="portfolio-button portfolio-button-glass" href="index.html">Back to portfolio</a></div></header>
+  <main class="kit"><div class="container-main hero-copy">
+    <p class="section-eyebrow">The resource shop</p>
+    <h1>Founder <span class="text-primary">resources.</span></h1>
+    <p class="hero-description">Explore prompt packs, documents, courses and projects. Open a free resource, visit a checkout or email me about a project for sale.</p>
+    <div id="catalog">Loading resources…</div>
+    <noscript>Enable JavaScript to browse the catalog.</noscript>
+  </div></main>
+  <script src="catalog.js"></script>
+</body></html>

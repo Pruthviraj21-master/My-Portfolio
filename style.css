@@ -328,6 +328,7 @@ a.contact-method:has(> .scratch-layer):hover .go { color: var(--muted-foreground
   .monogram { width: 34px; height: 34px; }
   .nav-actions { gap: 10px; }
   .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border); background: var(--card); border-radius: 8px; color: var(--muted-foreground); }
+  .menu-toggle { width: 44px; height: 44px; }
   .menu-toggle svg { width: 18px; height: 18px; }
   .resume-button { padding-inline: 10px; height: 34px; }
   .nav-links { display: none; position: absolute; top: 72px; left: 14px; right: 14px; background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }

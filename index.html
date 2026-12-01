@@ -26,6 +26,17 @@
       rel="stylesheet"
     />
     <script>
+      /* vault gate: first visit of each session opens intro.html */
+      (function () {
+        try {
+          var human = !/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
+          if (human && sessionStorage.getItem('hv') !== '1') {
+            location.replace('intro.html' + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
       /* intro ceremony: plays once per session, skipped for reduced motion */
       (function () {
         var d = document.documentElement;
@@ -33,7 +44,9 @@
         var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var seen = false;
         try { seen = sessionStorage.getItem('pdc-intro') === '1'; } catch (e) {}
-        if (!rm && !seen) {
+        var vaultOk = false;
+        try { vaultOk = sessionStorage.getItem('hv') === '1'; } catch (e) {}
+        if (!rm && !seen && vaultOk) {
           d.classList.add('intro-play');
           try { sessionStorage.setItem('pdc-intro', '1'); } catch (e) {}
         }
@@ -115,6 +128,9 @@
           <line x1="4" x2="20" y1="6" y2="6" />
           <line x1="4" x2="20" y1="12" y2="12" />
           <line x1="4" x2="20" y1="18" y2="18" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="m6 6 12 12M18 6 6 18" />
         </symbol>
                 <symbol
           id="i-map-pin"
@@ -409,6 +425,7 @@
               <a class="nav-link" href="#projects">Projects</a>
               <a class="nav-link" href="#skills">Skills</a>
               <a class="nav-link" href="#experience">Experience</a>
+              <a class="nav-link" href="buy.html">Buy Now</a>
               <a class="nav-link" href="#contact">Contact</a>
             </nav>
             <a
@@ -752,6 +769,9 @@
                       ><span class="live-dot"></span>Live</span
                     >
                   </div>
+                  <a class="portfolio-button portfolio-button-primary"
+                     href="mailto:chavanpruthviraj592@gmail.com?subject=Buying%20the%20WashAtComfort%20project"
+                     aria-label="Buy WashAtComfort via email">Buy via email<svg><use href="#i-mail" /></svg></a>
                   <button
                     class="details-toggle"
                     type="button"

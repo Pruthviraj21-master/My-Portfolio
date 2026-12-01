@@ -1,0 +1,210 @@
+.vault-page {
+  --h1: clamp(32px, 7vw, 50px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #080810;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.vault-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 46%, rgba(139, 92, 246, 0.14), transparent 70%),
+    radial-gradient(ellipse 42% 36% at 82% 92%, rgba(167, 139, 250, 0.07), transparent 72%);
+}
+
+.vault-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px clamp(20px, 4vw, 40px);
+  position: relative;
+  z-index: 2;
+}
+
+.vault-brand-name {
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+.vault-skip {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: var(--label);
+  font-weight: 550;
+  color: var(--muted-foreground);
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.25s, transform 0.2s;
+}
+
+.vault-skip:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  box-shadow: var(--accent-shadow);
+}
+
+.vault-skip:active {
+  transform: translateY(1px);
+}
+
+.vault-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 10px clamp(20px, 4vw, 40px) 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.vault-eyebrow {
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+  transition: color 0.3s;
+}
+
+.vault-title {
+  font-family: var(--font-display);
+  font-size: var(--h1);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--foreground);
+}
+
+.vault-stage {
+  position: relative;
+  width: min(440px, 88vw);
+  margin-top: 4px;
+}
+
+.vault-stage-glow {
+  position: absolute;
+  inset: -14% -6%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.16), rgba(139, 92, 246, 0) 72%);
+  transition: background 0.5s;
+}
+
+.vault-figure {
+  position: relative;
+  width: 100%;
+  --hairline-plate: #080810;
+  --hairline-hi: #a78bfa;
+  --hairline-edge: #d8d8de;
+  --hairline-mid: #74747f;
+  --hairline-lo: #3a3a44;
+  --hairline-stroke: 0.9;
+}
+
+.vault-hint {
+  font-size: var(--body);
+  color: var(--muted-foreground);
+  animation: hint-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes hint-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.vault-readout {
+  font-size: var(--label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  min-width: 116px;
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.vault-readout[data-state='turning'] {
+  color: var(--foreground);
+}
+
+.vault-readout[data-state='open'],
+.vault-page.is-open .vault-readout {
+  color: #a78bfa;
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.28);
+}
+
+.vault-page.is-open .vault-eyebrow {
+  color: #a78bfa;
+}
+
+.vault-page.is-open .vault-stage-glow {
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.3), rgba(139, 92, 246, 0) 74%);
+}
+
+.vault-foot {
+  padding: 16px clamp(20px, 4vw, 40px) 26px;
+  text-align: center;
+  font-size: var(--label);
+  letter-spacing: 0.14em;
+  color: var(--subtle);
+  position: relative;
+  z-index: 1;
+}
+
+.vault-page.is-leaving {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.vault-noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #080810;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  font-size: var(--body);
+  color: var(--foreground);
+}
+
+.vault-noscript a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .vault-brand-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-hint {
+    animation: none;
+    opacity: 1;
+  }
+  .vault-page.is-leaving {
+    transition-duration: 0.12s;
+  }
+}

@@ -1,0 +1,7 @@
+# One product per line: Section | Name | Price | File or link
+# Free: enter Free and a relative file path or https link.
+# Paid: enter the displayed price and an https checkout link.
+# Direct sales: enter Contact for price and a mailto link.
+# Coming soon: enter Coming soon and leave the link empty.
+Prompt packs | Top 10 Claude AI Prompts Every Founder Should Use During Meetings | Free | founder-meetings.html
+Projects | WashAtComfort | Contact for price | mailto:chavanpruthviraj592@gmail.com?subject=Buying%20the%20WashAtComfort%20project
